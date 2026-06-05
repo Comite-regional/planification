@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planifier une Saison de Tir à l'Arc</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ══ RESET & VARS ══════════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy:    #0b1929;
+  --navy2:   #0f2035;
+  --navy3:   #162840;
+  --navy4:   #1c3050;
+  --gold:    #c9a227;
+  --gold2:   #e8bc36;
+  --teal:    #2a9d8f;
+  --teal2:   #3ab5a6;
+  --blue:    #1a5276;
+  --blue2:   #2e86c1;
+  --amber:   #d4820a;
+  --amber2:  #f0a030;
+  --green:   #1e6b3e;
+  --green2:  #27ae60;
+  --ltgreen: #2e8b57;
+  --ltgreen2:#3cb371;
+  --white:   #f0f4f8;
+  --gray:    #9baabb;
+  --border:  rgba(201,162,39,0.25);
+  --glow:    0 0 20px rgba(201,162,39,0.3);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-x: hidden;
+}
+
+/* ══ ANIMATIONS ════════════════════════════════════════════════════════════ */
+@keyframes fadeInDown {
+  from { opacity:0; transform:translateY(-30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity:0; transform:translateY(30px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity:0; transform:translateX(-30px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity:0; transform:translateX(30px); }
+  to   { opacity:1; transform:translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity:0; transform:scale(0.85); }
+  to   { opacity:1; transform:scale(1); }
+}
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50%      { transform:scale(1.05); }
+}
+@keyframes shimmer {
+  0%   { background-position:-200% center; }
+  100% { background-position:200% center; }
+}
+@keyframes arrowFly {
+  0%   { transform:translateX(-8px); opacity:0.4; }
+  100% { transform:translateX(0); opacity:1; }
+}
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+@keyframes floatArcher {
+  0%,100% { transform:translateY(0px) rotate(0deg); }
+  50%      { transform:translateY(-8px) rotate(1deg); }
+}
+@keyframes targetPulse {
+  0%,100% { opacity:0.15; transform:scale(1); }
+  50%      { opacity:0.25; transform:scale(1.03); }
+}
+@keyframes countUp { from { opacity:0; } to { opacity:1; } }
+@keyframes glow {
+  0%,100% { box-shadow:0 0 8px rgba(201,162,39,0.3); }
+  50%      { box-shadow:0 0 20px rgba(201,162,39,0.7), 0 0 40px rgba(201,162,39,0.2); }
+}
+@keyframes slideProgress {
+  from { width:0; }
+}
+@keyframes bounce {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-4px); }
+}
+
+/* ══ REVEAL ON SCROLL ══════════════════════════════════════════════════════ */
+.reveal { opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-24px); transition:opacity .5s ease, transform .5s ease; }
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right { opacity:0; transform:translateX(24px); transition:opacity .5s ease, transform .5s ease; }
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+.delay-1 { transition-delay:.1s!important; }
+.delay-2 { transition-delay:.2s!important; }
+.delay-3 { transition-delay:.3s!important; }
+.delay-4 { transition-delay:.4s!important; }
+.delay-5 { transition-delay:.5s!important; }
+
+/* ══ HEADER ════════════════════════════════════════════════════════════════ */
+.header {
+  background: linear-gradient(135deg,#06111d 0%,#0f2035 60%,#162840 100%);
+  border-bottom: 2px solid var(--gold);
+  padding: 20px 32px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInDown .8s ease both;
+}
+.header::before {
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(ellipse at 70% 50%, rgba(201,162,39,0.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.header-title h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:38px; font-weight:800;
+  line-height:1; color:#fff;
+  text-transform:uppercase; letter-spacing:1px;
+}
+.header-title h1 span {
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+  background-size:200%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  animation:shimmer 3s linear infinite;
+}
+.header-subtitle {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:16px; font-weight:600;
+  color:var(--gold); letter-spacing:2px;
+  text-transform:uppercase; margin-top:4px;
+}
+.header-tagline { font-size:11px; color:var(--gray); margin-top:6px; font-style:italic; }
+.header-quote { max-width:300px; text-align:right; }
+.header-quote blockquote {
+  font-size:13px; color:var(--white);
+  font-style:italic; line-height:1.5;
+  position:relative;
+}
+.header-quote blockquote::before {
+  content:'"'; font-size:36px; color:var(--gold);
+  line-height:0; vertical-align:-12px; margin-right:4px;
+}
+.header-quote blockquote::after {
+  content:'"'; font-size:36px; color:var(--gold);
+  line-height:0; vertical-align:-12px; margin-left:4px;
+}
+
+/* Animated archer target background */
+.bg-target {
+  position:absolute; right:320px; top:50%; transform:translateY(-50%);
+  width:120px; height:120px;
+  animation:targetPulse 4s ease-in-out infinite;
+  pointer-events:none;
+}
+
+/* ══ NAV DOTS ══════════════════════════════════════════════════════════════ */
+.nav-dots {
+  position:fixed; right:20px; top:50%;
+  transform:translateY(-50%);
+  display:flex; flex-direction:column; gap:8px;
+  z-index:100;
+}
+.nav-dot {
+  width:8px; height:8px;
+  border-radius:50%;
+  background:rgba(201,162,39,0.3);
+  border:1px solid rgba(201,162,39,0.5);
+  cursor:pointer;
+  transition:all .3s;
+  position:relative;
+}
+.nav-dot:hover, .nav-dot.active {
+  background:var(--gold);
+  transform:scale(1.4);
+  box-shadow:0 0 8px var(--gold);
+}
+.nav-dot[data-tip]::after {
+  content:attr(data-tip);
+  position:absolute; right:16px; top:50%;
+  transform:translateY(-50%);
+  background:rgba(11,25,41,0.95);
+  border:1px solid var(--border);
+  color:var(--white);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px; font-weight:600;
+  padding:3px 8px; border-radius:4px;
+  white-space:nowrap;
+  opacity:0; pointer-events:none;
+  transition:opacity .2s;
+  text-transform:uppercase; letter-spacing:1px;
+}
+.nav-dot:hover[data-tip]::after { opacity:1; }
+
+/* ══ MAIN LAYOUT ═══════════════════════════════════════════════════════════ */
+.main {
+  display:grid;
+  grid-template-columns:220px 1fr 1fr;
+  gap:1px;
+  background:rgba(201,162,39,0.12);
+}
+
+/* ══ SECTION BASE ══════════════════════════════════════════════════════════ */
+.section {
+  background:var(--navy2);
+  padding:14px 16px;
+  transition:background .3s;
+}
+.section-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px; font-weight:700;
+  color:var(--gold); text-transform:uppercase; letter-spacing:1.5px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:6px; margin-bottom:10px;
+  display:flex; align-items:center; gap:6px;
+}
+.section-title .num {
+  background:var(--gold); color:var(--navy);
+  font-size:10px; font-weight:800;
+  width:18px; height:18px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  flex-shrink:0;
+  transition:transform .3s, box-shadow .3s;
+}
+.section:hover .section-title .num {
+  transform:scale(1.2) rotate(10deg);
+  box-shadow:0 0 10px var(--gold);
+}
+
+/* ══ SECTION 1: RÔLE ═══════════════════════════════════════════════════════ */
+.s-role { grid-column:1; grid-row:1/3; }
+.role-item {
+  display:flex; gap:10px; align-items:flex-start;
+  margin-bottom:8px; padding-bottom:8px;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  cursor:pointer;
+  border-radius:6px; padding:8px 6px;
+  transition:background .25s, transform .25s;
+}
+.role-item:last-child { border-bottom:none; }
+.role-item:hover {
+  background:rgba(201,162,39,0.06);
+  transform:translateX(4px);
+}
+.role-icon {
+  width:30px; height:30px;
+  background:var(--navy3);
+  border:1px solid var(--border);
+  border-radius:6px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; color:var(--gold);
+  transition:background .3s, box-shadow .3s, transform .3s;
+}
+.role-item:hover .role-icon {
+  background:rgba(201,162,39,0.15);
+  box-shadow:0 0 12px rgba(201,162,39,0.4);
+  transform:scale(1.1) rotate(-5deg);
+}
+.role-icon svg { width:16px; height:16px; }
+.role-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px; font-weight:700;
+  color:var(--gold2); text-transform:uppercase; letter-spacing:.5px;
+  transition:color .25s;
+}
+.role-item:hover .role-name { color:#fff; }
+.role-desc { font-size:11px; color:var(--gray); margin-top:1px; }
+
+/* ══ SECTION 2: LOGIQUE ════════════════════════════════════════════════════ */
+.s-logic { grid-column:2; grid-row:1; }
+.phase-flow {
+  display:flex; align-items:center; gap:4px;
+  margin-bottom:12px; flex-wrap:nowrap;
+}
+.phase-box {
+  background:var(--navy3);
+  border:1px solid var(--border); border-radius:8px;
+  padding:8px 6px; text-align:center; flex:1;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.phase-box::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.05),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.phase-box:hover { transform:translateY(-4px); }
+.phase-box:hover::before { opacity:1; }
+.phase-box.ph1:hover { border-color:var(--teal2); box-shadow:0 8px 20px rgba(42,157,143,0.3); }
+.phase-box.ph2:hover { border-color:var(--blue2); box-shadow:0 8px 20px rgba(30,82,118,0.4); }
+.phase-box.ph3:hover { border-color:var(--amber2); box-shadow:0 8px 20px rgba(212,130,10,0.3); }
+.phase-box.ph4:hover { border-color:var(--green2); box-shadow:0 8px 20px rgba(30,107,62,0.3); }
+.phase-box.ph5:hover { border-color:var(--ltgreen2); box-shadow:0 8px 20px rgba(46,139,87,0.3); }
+.phase-box-icon { font-size:18px; margin-bottom:3px; transition:transform .3s; }
+.phase-box:hover .phase-box-icon { transform:scale(1.3) rotate(-5deg); }
+.phase-box-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px; font-weight:700; color:var(--white); text-transform:uppercase;
+}
+.phase-box-sub { font-size:9.5px; color:var(--gray); }
+.arrow {
+  color:var(--gold); font-size:18px; flex-shrink:0;
+  animation:arrowFly 1.5s ease-in-out infinite;
+}
+.arrow:nth-child(4) { animation-delay:.2s; }
+.arrow:nth-child(6) { animation-delay:.4s; }
+.arrow:nth-child(8) { animation-delay:.6s; }
+.chart-legend { font-size:10.5px; color:var(--gray); margin-bottom:4px; display:flex; gap:16px; }
+.legend-dot { width:10px; height:3px; border-radius:2px; display:inline-block; margin-right:4px; vertical-align:middle; }
+
+/* SVG chart animated */
+#chartPath1 { stroke-dasharray:1000; stroke-dashoffset:1000; }
+#chartPath2 { stroke-dasharray:1000; stroke-dashoffset:1000; }
+#chartFill   { opacity:0; transition:opacity 1s .6s; }
+.chart-animated #chartPath1 { animation:drawLine 2s ease .2s forwards; }
+.chart-animated #chartPath2 { animation:drawLine 2s ease .6s forwards; }
+.chart-animated #chartFill   { opacity:1; }
+
+/* ══ SECTION 3: CALENDRIER ══════════════════════════════════════════════════ */
+.s-cal { grid-column:3; grid-row:1; }
+.months {
+  display:grid; grid-template-columns:repeat(12,1fr);
+  gap:2px; margin-bottom:3px;
+}
+.month {
+  background:var(--navy4); border-radius:4px 4px 0 0;
+  text-align:center; padding:4px 2px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10px; font-weight:700; color:var(--gray);
+  text-transform:uppercase;
+  transition:color .2s;
+}
+.phases-timeline {
+  display:grid; grid-template-columns:repeat(12,1fr);
+  gap:2px; margin-bottom:8px;
+}
+.ph-block {
+  border-radius:0 0 4px 4px;
+  padding:5px 3px; text-align:center;
+  cursor:pointer; position:relative;
+  transition:filter .3s, transform .2s;
+}
+.ph-block:hover { filter:brightness(1.3); transform:scaleY(1.05); }
+.ph-block .ph-num {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px; font-weight:700; line-height:1.2;
+}
+.ph1 { background:var(--teal); }
+.ph2 { background:var(--blue); }
+.ph3 { background:var(--amber); }
+.ph4 { background:var(--green); }
+.ph5 { background:var(--ltgreen); }
+.phase-legend { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px; }
+.phase-legend-item {
+  display:flex; align-items:center; gap:4px;
+  font-size:10px; color:var(--white); cursor:pointer;
+  padding:2px 6px; border-radius:4px;
+  transition:background .2s;
+}
+.phase-legend-item:hover { background:rgba(255,255,255,0.07); }
+.ph-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+.principles { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+.principle {
+  background:var(--navy3); border:1px solid var(--border);
+  border-radius:6px; padding:6px 4px; text-align:center;
+  cursor:pointer; transition:transform .3s, border-color .3s, box-shadow .3s;
+}
+.principle:hover {
+  transform:translateY(-4px) scale(1.05);
+  border-color:var(--gold);
+  box-shadow:0 6px 16px rgba(201,162,39,0.25);
+}
+.principle svg { width:16px; height:16px; color:var(--gold); display:block; margin:0 auto 3px; transition:transform .3s; }
+.principle:hover svg { transform:scale(1.3) rotate(10deg); }
+.principle-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:9px; font-weight:700; color:var(--gold);
+  text-transform:uppercase; line-height:1.2;
+}
+
+/* ══ PHASE TOOLTIP ═════════════════════════════════════════════════════════ */
+.phase-tooltip {
+  position:fixed; z-index:200;
+  background:rgba(11,25,41,0.97);
+  border:1px solid var(--gold);
+  border-radius:10px; padding:12px 16px;
+  max-width:220px; pointer-events:none;
+  opacity:0; transform:scale(0.9) translateY(-5px);
+  transition:opacity .2s, transform .2s;
+  box-shadow:0 8px 24px rgba(0,0,0,0.6), 0 0 12px rgba(201,162,39,0.2);
+}
+.phase-tooltip.show { opacity:1; transform:scale(1) translateY(0); }
+.phase-tooltip-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:13px; font-weight:700; color:var(--gold);
+  text-transform:uppercase; margin-bottom:5px;
+}
+.phase-tooltip-body { font-size:11px; color:var(--gray); line-height:1.5; }
+
+/* ══ SECTION 4: PRIORITÉS ══════════════════════════════════════════════════ */
+.s-prio { grid-column:1/3; grid-row:3; }
+.prio-filter {
+  display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap;
+}
+.filter-btn {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:11px; font-weight:700; text-transform:uppercase;
+  padding:4px 10px; border-radius:20px;
+  border:1px solid var(--border); background:transparent;
+  color:var(--gray); cursor:pointer;
+  transition:all .25s;
+  letter-spacing:.5px;
+}
+.filter-btn:hover, .filter-btn.active { color:var(--navy); background:var(--gold); border-color:var(--gold); }
+.filter-btn.active { animation:glow 2s ease-in-out infinite; }
+.prio-table { width:100%; border-collapse:collapse; }
+.prio-table th {
+  background:var(--navy4); color:var(--gold);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:10.5px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.8px;
+  padding:7px 8px; text-align:left;
+  border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:2;
+}
+.prio-table td {
+  padding:7px 8px; font-size:10.5px;
+  vertical-align:top; border-bottom:1px solid rgba(255,255,255,0.04);
+  line-height:1.45; transition:background .2s;
+}
+.prio-table tr:last-child td { border-bottom:none; }
+.prio-table td:first-child { font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; white-space:nowrap; }
+.prio-table td ul { list-style:none; padding:0; }
+.prio-table td ul li::before { content:'› '; color:var(--gold); }
+.prio-table tbody tr {
+  cursor:pointer;
+  transition:background .25s, transform .15s;
+}
+.prio-table tbody tr:hover td { background:rgba(255,255,255,0.04); }
+.prio-table tbody tr.highlighted td { background:rgba(201,162,39,0.08)!important; }
+.prio-table tbody tr.dimmed { opacity:.35; }
+.row-ph1 td:first-child { color:var(--teal2); }
+.row-ph2 td:first-child { color:#4a9eda; }
+.row-ph3 td:first-child { color:#e8a020; }
+.row-ph4 td:first-child { color:#4caf78; }
+.row-ph5 td:first-child { color:#7bc9a0; }
+.ph-badge { display:inline-flex; align-items:center; gap:4px; font-family:'Barlow Condensed',sans-serif; font-size:10px; font-weight:700; text-transform:uppercase; }
+.ph-badge .dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+.note { font-size:9.5px; color:var(--gray); font-style:italic; margin-top:6px; }
+
+/* ══ SECTION 5: CHECK-POINTS ═══════════════════════════════════════════════ */
+.s-check { grid-column:3; grid-row:2/4; }
+.checkpoint {
+  display:flex; gap:10px;
+  margin-bottom:10px; padding:10px;
+  border:1px solid transparent; border-radius:8px;
+  cursor:pointer;
+  transition:background .3s, border-color .3s, transform .2s;
+}
+.checkpoint:hover {
+  background:rgba(255,255,255,0.03);
+  border-color:var(--border);
+  transform:translateX(-4px);
+}
+.checkpoint.open {
+  background:rgba(201,162,39,0.05);
+  border-color:rgba(201,162,39,0.4);
+}
+.cp-icon {
+  width:36px; height:36px; border-radius:8px;
+  display:flex; align-items:center; justify-content:center;
+  flex-shrink:0; color:#fff;
+  transition:transform .3s, box-shadow .3s;
+}
+.checkpoint:hover .cp-icon { transform:rotate(-8deg) scale(1.1); }
+.cp-icon svg { width:18px; height:18px; }
+.cp-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:14px; font-weight:700;
+  text-transform:uppercase; letter-spacing:1px; margin-bottom:4px;
+}
+.cp-list { list-style:none; padding:0; }
+.cp-list li {
+  font-size:11px; color:var(--gray); padding:1.5px 0;
+  display:flex; gap:4px;
+  overflow:hidden; max-height:0;
+  transition:max-height .4s ease, opacity .3s;
+  opacity:0;
+}
+.checkpoint.open .cp-list li { max-height:40px; opacity:1; }
+.checkpoint.open .cp-list li:nth-child(1) { transition-delay:.05s; }
+.checkpoint.open .cp-list li:nth-child(2) { transition-delay:.1s; }
+.checkpoint.open .cp-list li:nth-child(3) { transition-delay:.15s; }
+.cp-list li::before { content:'·'; color:var(--gold); font-size:14px; line-height:1; flex-shrink:0; }
+.cp-arrow {
+  margin-left:auto; font-size:14px; color:var(--gray);
+  transition:transform .3s; align-self:flex-start; padding-top:2px;
+}
+.checkpoint.open .cp-arrow { transform:rotate(90deg); color:var(--gold); }
+
+/* ══ SECTION 6: OBJECTIFS ══════════════════════════════════════════════════ */
+.s-obj { grid-column:2; grid-row:2; }
+.pyr-level {
+  display:flex; align-items:stretch; gap:8px;
+  margin-bottom:3px;
+}
+.pyr-bar {
+  border-radius:6px; display:flex; align-items:center;
+  padding:8px 10px; gap:8px; flex:1;
+  cursor:pointer; position:relative; overflow:hidden;
+  border-left:3px solid transparent;
+  transition:transform .3s, box-shadow .3s, filter .3s;
+}
+.pyr-bar::after {
+  content:''; position:absolute;
+  inset:0; background:linear-gradient(90deg,rgba(255,255,255,0.04),transparent);
+  opacity:0; transition:opacity .3s;
+}
+.pyr-bar:hover { transform:scale(1.02); }
+.pyr-bar:hover::after { opacity:1; }
+.pyr-num {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:22px; font-weight:800;
+  opacity:.3; line-height:1; flex-shrink:0;
+  transition:opacity .3s;
+}
+.pyr-bar:hover .pyr-num { opacity:.6; }
+.pyr-content { flex:1; }
+.pyr-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.5px;
+}
+.pyr-sub { font-size:10px; opacity:.7; font-style:italic; }
+.pyr-bullets {
+  list-style:none; padding:0; margin-left:4px;
+  max-height:0; overflow:hidden;
+  transition:max-height .4s ease;
+}
+.pyr-bar.open .pyr-bullets { max-height:80px; }
+.pyr-bullets li { font-size:10.5px; color:var(--gray); padding:.5px 0; }
+.pyr-bullets li::before { content:'› '; color:var(--gold); }
+
+/* ══ BOTTOM ROW ════════════════════════════════════════════════════════════ */
+.bottom-row {
+  display:grid; grid-template-columns:1fr 1fr 1fr;
+  gap:1px; background:rgba(201,162,39,0.12);
+}
+
+/* ══ SECTION 7: REPÈRES ════════════════════════════════════════════════════ */
+.s-reperes { background:var(--navy2); padding:14px 16px; }
+.stats-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.stat-card {
+  background:var(--navy3); border:1px solid var(--border);
+  border-radius:10px; padding:12px 8px; text-align:center;
+  cursor:pointer; position:relative; overflow:hidden;
+  transition:transform .3s, box-shadow .3s, border-color .3s;
+}
+.stat-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0;
+  height:2px; background:var(--gold);
+  transform:scaleX(0); transition:transform .3s;
+  transform-origin:left;
+}
+.stat-card:hover { transform:translateY(-6px); box-shadow:0 10px 24px rgba(0,0,0,0.4); border-color:var(--gold); }
+.stat-card:hover::before { transform:scaleX(1); }
+.stat-card svg { width:24px; height:24px; color:var(--gold); display:block; margin:0 auto 6px; transition:transform .3s; }
+.stat-card:hover svg { transform:scale(1.2) rotate(-5deg); }
+.stat-value {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:20px; font-weight:800; color:var(--gold2); line-height:1;
+}
+.stat-unit { font-size:9px; color:var(--gray); text-transform:uppercase; letter-spacing:.5px; margin-top:3px; }
+
+/* ══ SECTION 8: PYRAMIDE PRIORITÉS ═════════════════════════════════════════ */
+.s-pyramid { background:var(--navy2); padding:14px 16px; }
+.priority-pyramid { display:flex; flex-direction:column; gap:4px; }
+.pp-level {
+  display:flex; align-items:center; gap:10px;
+  border-radius:6px; padding:8px 12px;
+  cursor:pointer; position:relative; overflow:hidden;
+  border-left:3px solid transparent;
+  transition:transform .25s, filter .25s;
+}
+.pp-level::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:0; background:rgba(255,255,255,0.04);
+  transition:width .4s ease;
+}
+.pp-level:hover::before { width:100%; }
+.pp-level:hover { transform:translateX(4px); }
+.pp-num {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:24px; font-weight:800;
+  color:rgba(255,255,255,0.18); line-height:1; min-width:22px;
+  transition:color .3s;
+}
+.pp-level:hover .pp-num { color:rgba(255,255,255,0.4); }
+.pp-text { flex:1; }
+.pp-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.5px;
+}
+.pp-desc { font-size:10.5px; opacity:.72; }
+.pp-progress {
+  height:3px; border-radius:2px; margin-top:4px;
+  background:rgba(255,255,255,0.08); overflow:hidden;
+}
+.pp-progress-fill {
+  height:100%; border-radius:2px;
+  width:0; transition:width 1.2s ease;
+}
+.progress-animated .pp-progress-fill { /* triggered by JS */ }
+
+/* ══ SECTION 9: RÉFÉRENCES ══════════════════════════════════════════════════ */
+.s-ref { background:var(--navy2); padding:14px 16px; }
+.ref-list { list-style:none; padding:0; margin-bottom:10px; }
+.ref-list li {
+  font-size:10px; color:var(--gray); padding:3px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  display:flex; gap:4px; cursor:pointer;
+  transition:color .2s, padding-left .2s;
+}
+.ref-list li:hover { color:var(--white); padding-left:4px; }
+.ref-list li::before { content:'·'; color:var(--gold); font-size:12px; flex-shrink:0; }
+.retenir {
+  background:linear-gradient(135deg,rgba(201,162,39,0.12),rgba(201,162,39,0.04));
+  border:1px solid var(--gold); border-radius:8px;
+  padding:10px 12px;
+  animation:glow 3s ease-in-out infinite;
+}
+.retenir-title {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:1px;
+  margin-bottom:5px; display:flex; align-items:center; gap:5px;
+}
+.retenir-text { font-size:11px; color:var(--white); font-style:italic; line-height:1.5; margin-bottom:6px; }
+.retenir-motto {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px; font-weight:700; color:var(--gold2);
+  text-transform:uppercase; letter-spacing:1px;
+}
+
+/* ══ PROGRESS BAR (session progress) ══════════════════════════════════════ */
+.reading-bar {
+  position:fixed; top:0; left:0; height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--gold),var(--amber));
+  z-index:999; width:0; transition:width .1s;
+  box-shadow:0 0 6px var(--gold);
+}
+
+/* ══ FOOTER ════════════════════════════════════════════════════════════════ */
+.footer {
+  background:#060f18; border-top:2px solid var(--gold);
+  padding:14px 28px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.footer-values {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px; font-weight:600; color:var(--gray);
+  letter-spacing:3px; text-transform:uppercase;
+}
+.footer-values span {
+  color:var(--gold); transition:color .2s; cursor:default;
+}
+.footer-values span:hover { color:var(--gold2); }
+.footer-motto {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:15px; font-weight:700; color:var(--gold);
+  text-transform:uppercase; letter-spacing:2px;
+  display:flex; align-items:center; gap:8px;
+  animation:pulse 3s ease-in-out infinite;
+}
+
+/* ══ MISC ═══════════════════════════════════════════════════════════════════ */
+.text-gold { color:var(--gold); }
+.text-teal { color:var(--teal2); }
+</style>
+</head>
+<body>
+
+<!-- Reading progress bar -->
+<div class="reading-bar" id="readingBar"></div>
+
+<!-- Nav dots -->
+<nav class="nav-dots" id="navDots">
+  <div class="nav-dot active" data-section="header" data-tip="Accueil"></div>
+  <div class="nav-dot" data-section="s-role" data-tip="Rôle"></div>
+  <div class="nav-dot" data-section="s-logic" data-tip="Logique"></div>
+  <div class="nav-dot" data-section="s-cal" data-tip="Calendrier"></div>
+  <div class="nav-dot" data-section="s-prio" data-tip="Priorités"></div>
+  <div class="nav-dot" data-section="s-check" data-tip="Check-points"></div>
+  <div class="nav-dot" data-section="s-obj" data-tip="Objectifs"></div>
+  <div class="nav-dot" data-section="bottom-row" data-tip="Repères & Pyramide"></div>
+</nav>
+
+<!-- Phase tooltip (global) -->
+<div class="phase-tooltip" id="phaseTooltip">
+  <div class="phase-tooltip-title" id="tooltipTitle"></div>
+  <div class="phase-tooltip-body" id="tooltipBody"></div>
+</div>
+
+<!-- ══ HEADER ══════════════════════════════════════════════════════════════ -->
+<header class="header" id="header">
+  <!-- Animated target SVG background -->
+  <svg class="bg-target" viewBox="0 0 120 120" fill="none">
+    <circle cx="60" cy="60" r="58" stroke="rgba(201,162,39,0.3)" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="46" stroke="rgba(201,162,39,0.25)" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="34" stroke="rgba(201,162,39,0.2)" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="22" stroke="rgba(201,162,39,0.18)" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="10" fill="rgba(201,162,39,0.15)"/>
+    <!-- Arrow in target -->
+    <line x1="60" y1="5" x2="60" y2="50" stroke="rgba(201,162,39,0.5)" stroke-width="2"/>
+    <polygon points="56,5 60,0 64,5" fill="rgba(201,162,39,0.5)"/>
+  </svg>
+
+  <div class="header-title">
+    <h1>Planifier une Saison<br>de <span>Tir à l'Arc</span></h1>
+    <div class="header-subtitle">Vue d'ensemble pour futurs entraîneurs</div>
+    <div class="header-tagline">Structurer, accompagner, faire progresser : les clés d'une première saison réussie pour un archer débutant.</div>
+  </div>
+  <div class="header-quote">
+    <blockquote>Un plan ne garantit pas le succès, mais il rend le progrès prévisible.</blockquote>
+  </div>
+</header>
+
+<!-- ══ MAIN GRID ════════════════════════════════════════════════════════════ -->
+<div class="main" id="mainGrid">
+
+  <!-- ── 1. RÔLE ─────────────────────────────────────────────────────────── -->
+  <section class="section s-role reveal-left" id="s-role">
+    <div class="section-title"><span class="num">1</span> Votre rôle d'entraîneur</div>
+
+    <div class="role-item delay-1 reveal-left">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Éduquer</div>
+        <div class="role-desc">Transmettre les fondamentaux techniques et sécuritaires.</div>
+      </div>
+    </div>
+
+    <div class="role-item delay-2 reveal-left">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Sécuriser</div>
+        <div class="role-desc">Garantir un environnement sûr et bienveillant.</div>
+      </div>
+    </div>
+
+    <div class="role-item delay-3 reveal-left">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Structurer</div>
+        <div class="role-desc">Planifier logiquement la saison selon les objectifs.</div>
+      </div>
+    </div>
+
+    <div class="role-item delay-4 reveal-left">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Motiver</div>
+        <div class="role-desc">Donner du sens, encourager l'effort et célébrer les progrès.</div>
+      </div>
+    </div>
+
+    <div class="role-item delay-5 reveal-left">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Évaluer</div>
+        <div class="role-desc">Observer, mesurer, ajuster.</div>
+      </div>
+    </div>
+
+    <div class="role-item reveal-left" style="transition-delay:.6s">
+      <div class="role-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div>
+        <div class="role-name">Communiquer</div>
+        <div class="role-desc">Expliquer, écouter, créer la confiance avec l'archer et son entourage.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 2. LOGIQUE ────────────────────────────────────────────────────────── -->
+  <section class="section s-logic reveal" id="s-logic">
+    <div class="section-title"><span class="num">2</span> La logique de saison</div>
+    <p style="font-size:11px;color:var(--gray);margin-bottom:10px;">Chez le débutant, on construit d'abord des bases solides, puis on développe la constance, avant de rechercher la performance. La charge augmente progressivement et les pics coïncident avec les objectifs clés.</p>
+
+    <div class="phase-flow">
+      <div class="phase-box ph1" data-phase="1" data-title="Phase 1 · Fondations" data-body="8–10 semaines. Apprendre correctement les gestes de base, sécurité, posture et groupement. Priorité au plaisir d'apprendre.">
+        <div class="phase-box-icon" style="color:var(--teal2);">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="9" y="8" width="4" height="13"/><rect x="15" y="4" width="4" height="17"/></svg>
+        </div>
+        <div class="phase-box-name">Bases Solides</div>
+        <div class="phase-box-sub">Apprendre correctement</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase-box ph2" data-phase="2" data-title="Phase 2 · Consolidation" data-body="10–12 semaines. Automatiser les gestes, stabiliser l'ancrage, développer la régularité et la constance.">
+        <div class="phase-box-icon" style="color:#4a9eda;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="phase-box-name">Consolidation</div>
+        <div class="phase-box-sub">Automatiser</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase-box ph3" data-phase="3" data-title="Phase 3 · Diversification" data-body="8–10 semaines. Développer et tester : distances variées, conditions différentes, réglages fins, visualisation.">
+        <div class="phase-box-icon" style="color:#e8a020;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <div class="phase-box-name">Diversification</div>
+        <div class="phase-box-sub">Développer & tester</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase-box ph4" data-phase="4" data-title="Phase 4 · Performance" data-body="8–10 semaines. Exprimer son potentiel en compétition. Routine mentale, gestion de la pression, constance technique.">
+        <div class="phase-box-icon" style="color:#4caf78;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="phase-box-name">Performance</div>
+        <div class="phase-box-sub">Exprimer son potentiel</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="phase-box ph5" data-phase="5" data-title="Phase 5 · Transition" data-body="4–6 semaines. Récupérer physiquement et mentalement. Bilan de saison, tir loisir, activités fun, préparer la prochaine saison.">
+        <div class="phase-box-icon" style="color:#7bc9a0;">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <div class="phase-box-name">Transition</div>
+        <div class="phase-box-sub">Récupérer & rebondir</div>
+      </div>
+    </div>
+
+    <div class="chart-legend">
+      <span><span class="legend-dot" style="background:var(--gold);"></span>Charge d'entraînement</span>
+      <span><span class="legend-dot" style="background:var(--teal2);display:inline-block;border-top:2px dashed var(--teal2);background:none;height:0;border-radius:0;width:10px;"></span>Forme / Fraîcheur</span>
+    </div>
+    <svg id="seasonChart" width="100%" height="90" viewBox="0 0 500 90" preserveAspectRatio="none" style="display:block;">
+      <defs>
+        <linearGradient id="chargeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c9a227" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#c9a227" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="0" y1="80" x2="500" y2="80" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+      <line x1="0" y1="55" x2="500" y2="55" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="0" y1="30" x2="500" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="100" y1="5" x2="100" y2="80" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <line x1="200" y1="5" x2="200" y2="80" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <line x1="300" y1="5" x2="300" y2="80" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <line x1="400" y1="5" x2="400" y2="80" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+      <!-- Animated charge fill -->
+      <path id="chartFill" d="M 0,75 C 30,70 60,60 100,55 C 140,50 160,45 200,40 C 240,35 260,25 300,15 C 330,8 350,12 400,18 C 430,22 460,50 500,65 L 500,80 L 0,80 Z" fill="url(#chargeGrad)"/>
+      <!-- Charge curve -->
+      <path id="chartPath1" d="M 0,75 C 30,70 60,60 100,55 C 140,50 160,45 200,40 C 240,35 260,25 300,15 C 330,8 350,12 400,18 C 430,22 460,50 500,65" stroke="#c9a227" stroke-width="2.5" fill="none"/>
+      <!-- Freshness curve -->
+      <path id="chartPath2" d="M 0,40 C 20,45 60,55 100,50 C 140,45 160,40 200,42 C 240,44 260,55 300,60 C 330,63 360,65 400,55 C 430,48 460,38 500,30" stroke="var(--teal2)" stroke-width="2" fill="none" stroke-dasharray="6,3"/>
+      <!-- Phase labels -->
+      <text x="50" y="88" fill="rgba(255,255,255,0.35)" font-size="8" text-anchor="middle" font-family="Barlow Condensed, sans-serif">Base</text>
+      <text x="150" y="88" fill="rgba(255,255,255,0.35)" font-size="8" text-anchor="middle" font-family="Barlow Condensed, sans-serif">Consolidation</text>
+      <text x="250" y="88" fill="rgba(255,255,255,0.35)" font-size="8" text-anchor="middle" font-family="Barlow Condensed, sans-serif">Diversification</text>
+      <text x="350" y="88" fill="rgba(255,255,255,0.35)" font-size="8" text-anchor="middle" font-family="Barlow Condensed, sans-serif">Performance</text>
+      <text x="450" y="88" fill="rgba(255,255,255,0.35)" font-size="8" text-anchor="middle" font-family="Barlow Condensed, sans-serif">Transition</text>
+    </svg>
+  </section>
+
+  <!-- ── 3. CALENDRIER ──────────────────────────────────────────────────────── -->
+  <section class="section s-cal reveal-right" id="s-cal">
+    <div class="section-title"><span class="num">3</span> Calendrier de saison <span style="font-weight:400;font-size:11px;color:var(--gray);">(Septembre → Août)</span></div>
+    <div class="months" id="monthsRow">
+      <div class="month">SEP</div><div class="month">OCT</div><div class="month">NOV</div>
+      <div class="month">DÉC</div><div class="month">JAN</div><div class="month">FÉV</div>
+      <div class="month">MAR</div><div class="month">AVR</div><div class="month">MAI</div>
+      <div class="month">JUN</div><div class="month">JUL</div><div class="month">AOÛ</div>
+    </div>
+    <div class="phases-timeline">
+      <div class="ph-block ph1" style="grid-column:span 3;"
+           data-phase="1" data-title="Phase 1 · Fondations" data-body="Septembre–Novembre · 8–10 semaines. Apprendre, comprendre, installer les bases techniques et de sécurité."><div class="ph-num">PHASE 1 · FONDATIONS<br>8–10 sem.</div></div>
+      <div class="ph-block ph2" style="grid-column:span 3;"
+           data-phase="2" data-title="Phase 2 · Consolidation" data-body="Décembre–Février · 10–12 semaines. Répéter, stabiliser, automatiser les gestes, renforcer les habiletés."><div class="ph-num">PHASE 2 · CONSOLIDATION<br>10–12 sem.</div></div>
+      <div class="ph-block ph3" style="grid-column:span 2;"
+           data-phase="3" data-title="Phase 3 · Développement" data-body="Mars–Avril · 8–10 semaines. Développer, varier, mettre en situation, renforcer le physique spécifique."><div class="ph-num">PHASE 3 · DÉVEL.<br>8–10 sem.</div></div>
+      <div class="ph-block ph4" style="grid-column:span 2;"
+           data-phase="4" data-title="Phase 4 · Performance" data-body="Mai–Juin · 8–10 semaines. Compétitions ciblées, gestion de la pression, recherche de la constance."><div class="ph-num">PHASE 4 · PERF.<br>8–10 sem.</div></div>
+      <div class="ph-block ph5" style="grid-column:span 2;"
+           data-phase="5" data-title="Phase 5 · Transition" data-body="Juillet–Août · 4–6 semaines. Récupération active, bilan, compétences annexes, plaisir."><div class="ph-num">PH5 · TRANS.<br>4–6 sem.</div></div>
+    </div>
+    <div class="phase-legend">
+      <div class="phase-legend-item"><div class="ph-dot" style="background:var(--teal);"></div>Fondations</div>
+      <div class="phase-legend-item"><div class="ph-dot" style="background:var(--blue);"></div>Consolidation</div>
+      <div class="phase-legend-item"><div class="ph-dot" style="background:var(--amber);"></div>Développement</div>
+      <div class="phase-legend-item"><div class="ph-dot" style="background:var(--green);"></div>Performance</div>
+      <div class="phase-legend-item"><div class="ph-dot" style="background:var(--ltgreen);"></div>Transition</div>
+    </div>
+    <div class="principles">
+      <div class="principle" data-tip="Augmenter la charge semaine après semaine, sans brûler les étapes.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        <div class="principle-name">Progression Graduelle</div>
+      </div>
+      <div class="principle" data-tip="Le travail doit ressembler à ce qu'on veut produire en compétition.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <div class="principle-name">Spécificité</div>
+      </div>
+      <div class="principle" data-tip="Mieux vaut tirer 8 fois / semaine que 80 flèches une seule fois.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="principle-name">Régularité</div>
+      </div>
+      <div class="principle" data-tip="Chaque archer est unique : adapter le plan à son profil et ses besoins.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <div class="principle-name">Individualisation</div>
+      </div>
+      <div class="principle" data-tip="Équilibrer charge et récupération pour éviter le surmenage.">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div class="principle-name">Équilibre</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 4. PRIORITÉS ───────────────────────────────────────────────────────── -->
+  <section class="section s-prio reveal" id="s-prio">
+    <div class="section-title"><span class="num">4</span> Priorités par phase</div>
+    <div class="prio-filter">
+      <button class="filter-btn active" data-filter="all">Toutes les phases</button>
+      <button class="filter-btn" data-filter="1" style="border-color:var(--teal);">Phase 1 – Fondations</button>
+      <button class="filter-btn" data-filter="2" style="border-color:var(--blue2);">Phase 2 – Consolidation</button>
+      <button class="filter-btn" data-filter="3" style="border-color:var(--amber2);">Phase 3 – Développement</button>
+      <button class="filter-btn" data-filter="4" style="border-color:var(--green2);">Phase 4 – Performance</button>
+      <button class="filter-btn" data-filter="5" style="border-color:var(--ltgreen2);">Phase 5 – Transition</button>
+    </div>
+    <table class="prio-table">
+      <thead>
+        <tr>
+          <th style="width:130px;">Phase</th>
+          <th>Priorités Techniques</th>
+          <th>Priorités Physiques</th>
+          <th>Priorités Mentales</th>
+          <th>Focus Coach</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-ph1" data-row-phase="1">
+          <td><span class="ph-badge"><span class="dot" style="background:var(--teal);"></span>1 · Fondations<br><small style="font-weight:400;color:var(--gray);font-size:9px;">(8–10 sem.)</small></span></td>
+          <td><ul><li>Posture, alignement, ancrage</li><li>Prise de corde, décoche</li><li>Trajectoire, groupement</li><li>Sécurité & routines de base</li></ul></td>
+          <td><ul><li>Mobilité générale</li><li>Gainage léger</li><li>Endurance de base</li></ul></td>
+          <td><ul><li>Plaisir d'apprendre</li><li>Concentration simple</li><li>Confiance & routine courte</li></ul></td>
+          <td><ul><li>Enseigner et démontrer</li><li>Donner du feedback clair</li><li>Créer des routines simples</li></ul></td>
+        </tr>
+        <tr class="row-ph2" data-row-phase="2">
+          <td><span class="ph-badge"><span class="dot" style="background:var(--blue);"></span>2 · Consolidation<br><small style="font-weight:400;color:var(--gray);font-size:9px;">(10–12 sem.)</small></span></td>
+          <td><ul><li>Répétabilité du geste</li><li>Stabilité à l'ancrage</li><li>Gestion du souffle</li><li>Groupement régulier</li></ul></td>
+          <td><ul><li>Endurance spécifique</li><li>Renforcement fonctionnel</li><li>Souplesse</li></ul></td>
+          <td><ul><li>Gestion de l'attention</li><li>Auto-évaluation</li><li>Persévérance</li></ul></td>
+          <td><ul><li>Corriger peu, mais juste</li><li>Varier les exercices</li><li>Structurer les séances</li></ul></td>
+        </tr>
+        <tr class="row-ph3" data-row-phase="3">
+          <td><span class="ph-badge"><span class="dot" style="background:var(--amber);"></span>3 · Développement<br><small style="font-weight:400;color:var(--gray);font-size:9px;">(8–10 sem.)</small></span></td>
+          <td><ul><li>Réglages fins et sensations</li><li>Gestion du temps</li><li>Lecture du vent (bases)</li><li>Tir à différentes distances</li></ul></td>
+          <td><ul><li>Puissance légère</li><li>Prévention blessures</li><li>Vitesse de stabilisation</li></ul></td>
+          <td><ul><li>Visualisation</li><li>Gestion du stress</li><li>Fixation d'objectifs</li></ul></td>
+          <td><ul><li>Mettre en situation</li><li>Feedback basé sur l'observation</li><li>Développer l'autonomie</li></ul></td>
+        </tr>
+        <tr class="row-ph4" data-row-phase="4">
+          <td><span class="ph-badge"><span class="dot" style="background:var(--green);"></span>4 · Performance<br><small style="font-weight:400;color:var(--gray);font-size:9px;">(8–10 sem.)</small></span></td>
+          <td><ul><li>Optimiser le geste</li><li>Constance technique</li><li>Stratégie de compétition</li><li>Gestion du matériel</li></ul></td>
+          <td><ul><li>Puissance spécifique</li><li>Tolérance à la charge</li><li>Récupération active</li></ul></td>
+          <td><ul><li>Routine de compétition</li><li>Maîtrise émotionnelle</li><li>Résilience</li></ul></td>
+          <td><ul><li>Préparer les compétitions</li><li>Ajuster charge/volume</li><li>Analyser et décider</li></ul></td>
+        </tr>
+        <tr class="row-ph5" data-row-phase="5">
+          <td><span class="ph-badge"><span class="dot" style="background:var(--ltgreen);"></span>5 · Transition<br><small style="font-weight:400;color:var(--gray);font-size:9px;">(4–6 sem.)</small></span></td>
+          <td><ul><li>Travailler les points faibles</li><li>Techniques ludiques</li><li>Tir loisir / 3D / nature</li></ul></td>
+          <td><ul><li>Multi-activités</li><li>Mobilité & souplesse</li><li>Récupération</li></ul></td>
+          <td><ul><li>Détente & plaisir</li><li>Bilan de saison</li><li>Motivation future</li></ul></td>
+          <td><ul><li>Maintenir le lien</li><li>Bilan et planification</li><li>Favoriser l'épanouissement</li></ul></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">⚠ Adapter toujours le volume, l'intensité et la complexité à l'âge, à l'expérience et à la disponibilité de l'archer.</p>
+  </section>
+
+  <!-- ── 5. CHECK-POINTS ────────────────────────────────────────────────────── -->
+  <section class="section s-check reveal-right" id="s-check">
+    <div class="section-title"><span class="num">5</span> Check-points de l'entraîneur
+      <span style="font-size:10px;font-weight:400;color:var(--gray);margin-left:4px;">(cliquer pour développer)</span>
+    </div>
+
+    <div class="checkpoint" data-cp="0">
+      <div class="cp-icon" style="background:linear-gradient(135deg,#1a5276,#2980b9);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="12" y2="15"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="cp-title" style="color:#4a9eda;">Planifier</div>
+        <ul class="cp-list">
+          <li>Objectifs de phase définis</li>
+          <li>Séances planifiées et équilibrées</li>
+          <li>Matériel et lieux préparés</li>
+        </ul>
+      </div>
+      <div class="cp-arrow">›</div>
+    </div>
+
+    <div class="checkpoint" data-cp="1">
+      <div class="cp-icon" style="background:linear-gradient(135deg,#1e6b3e,#27ae60);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="cp-title" style="color:#4caf78;">Observer</div>
+        <ul class="cp-list">
+          <li>Qualité technique (5 éléments clés*)</li>
+          <li>Comportement et engagement</li>
+          <li>Fatigue et récupération</li>
+        </ul>
+      </div>
+      <div class="cp-arrow">›</div>
+    </div>
+
+    <div class="checkpoint" data-cp="2">
+      <div class="cp-icon" style="background:linear-gradient(135deg,#7d6608,#c9a227);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="cp-title" style="color:var(--gold2);">Ajuster</div>
+        <ul class="cp-list">
+          <li>Charge (volume / intensité)</li>
+          <li>Exercices et rythmes</li>
+          <li>Objectifs individuels</li>
+        </ul>
+      </div>
+      <div class="cp-arrow">›</div>
+    </div>
+
+    <div class="checkpoint" data-cp="3">
+      <div class="cp-icon" style="background:linear-gradient(135deg,#6d1f7a,#9b59b6);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="cp-title" style="color:#c39bd3;">Évaluer</div>
+        <ul class="cp-list">
+          <li>Indicateurs suivis</li>
+          <li>Tests / Matchs d'entraînement</li>
+          <li>Points forts / progrès</li>
+        </ul>
+      </div>
+      <div class="cp-arrow">›</div>
+    </div>
+
+    <div class="checkpoint open" data-cp="4">
+      <div class="cp-icon" style="background:linear-gradient(135deg,#1a5c58,#2a9d8f);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div style="flex:1;">
+        <div class="cp-title" style="color:var(--teal2);">Communiquer</div>
+        <ul class="cp-list">
+          <li>Feedback constructif</li>
+          <li>Échanges avec l'archer</li>
+          <li>Information aux parents / club</li>
+        </ul>
+      </div>
+      <div class="cp-arrow">›</div>
+    </div>
+    <p class="note">* 5 éléments clés : ancrage, visée, lâcher, maintien, suivi.</p>
+  </section>
+
+  <!-- ── 6. OBJECTIFS ───────────────────────────────────────────────────────── -->
+  <section class="section s-obj reveal" id="s-obj">
+    <div class="section-title"><span class="num">6</span> Objectifs réalistes – Première saison</div>
+    <p style="font-size:11px;color:var(--gray);margin-bottom:10px;">Des objectifs concrets, mesurables et motivants. <em style="color:var(--gold);">Cliquer pour développer.</em></p>
+    <div class="pyramid">
+      <div class="pyr-level">
+        <div class="pyr-bar" style="background:linear-gradient(90deg,#1e3a2f,#2e6b50);border-left-color:#4caf78;" data-pyr>
+          <div class="pyr-num">4</div>
+          <div class="pyr-content">
+            <div class="pyr-name" style="color:#4caf78;">Performer <span style="font-size:10px;opacity:.7;">(Pic saisonnier)</span></div>
+            <ul class="pyr-bullets">
+              <li>Participer à 2–4 compétitions</li>
+              <li>Améliorer son meilleur score</li>
+              <li>Gérer son stress en compétition</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pyr-level">
+        <div class="pyr-bar" style="background:linear-gradient(90deg,#1a3a4a,#1e5a78);border-left-color:#4a9eda;" data-pyr>
+          <div class="pyr-num">3</div>
+          <div class="pyr-content">
+            <div class="pyr-name" style="color:#4a9eda;">Être Régulier <span style="font-size:10px;opacity:.7;">(Constance)</span></div>
+            <ul class="pyr-bullets">
+              <li>Groupement plus serré et régulier</li>
+              <li>Routine de tir stable</li>
+              <li>Répéter sous conditions variées</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pyr-level">
+        <div class="pyr-bar" style="background:linear-gradient(90deg,#3a2a0a,#7d6608);border-left-color:var(--gold);" data-pyr>
+          <div class="pyr-num">2</div>
+          <div class="pyr-content">
+            <div class="pyr-name" style="color:var(--gold2);">Maîtriser les Bases <span style="font-size:10px;opacity:.7;">(Compétences)</span></div>
+            <ul class="pyr-bullets">
+              <li>Posture et ancrage stables</li>
+              <li>Lâcher propre et constant</li>
+              <li>Comprendre son matériel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="pyr-level">
+        <div class="pyr-bar" style="background:linear-gradient(90deg,#1a2a3a,#1c3a5a);border-left-color:var(--teal2);" data-pyr>
+          <div class="pyr-num">1</div>
+          <div class="pyr-content">
+            <div class="pyr-name" style="color:var(--teal2);">Prendre Plaisir & Progresser <span style="font-size:10px;opacity:.7;">(Fondations)</span></div>
+            <ul class="pyr-bullets">
+              <li>Assister régulièrement aux séances</li>
+              <li>Aimer le tir à l'arc</li>
+              <li>Vouloir apprendre</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end main -->
+
+<!-- ══ BOTTOM ROW ════════════════════════════════════════════════════════════ -->
+<div class="bottom-row" id="bottom-row">
+
+  <!-- ── 7. REPÈRES CHIFFRÉS ───────────────────────────────────────────────── -->
+  <section class="s-reperes reveal">
+    <div class="section-title"><span class="num">7</span> Repères chiffrés pour débutants</div>
+    <p style="font-size:10.5px;color:var(--gray);margin-bottom:10px;font-style:italic;">Ordres de grandeur à adapter.</p>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div class="stat-value" data-count="2" data-suffix="–3">0</div>
+        <div class="stat-unit">Séances<br>/ semaine</div>
+      </div>
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="stat-value" data-count="60" data-suffix="–90">0</div>
+        <div class="stat-unit">Minutes<br>/ séance</div>
+      </div>
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <div class="stat-value" style="font-size:16px;">18+30m</div>
+        <div class="stat-unit">Distances<br>de tir</div>
+      </div>
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        <div class="stat-value" data-count="60" data-suffix="–120">0</div>
+        <div class="stat-unit">Flèches<br>/ séance</div>
+      </div>
+      <div class="stat-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        <div class="stat-value" data-count="70" data-suffix="%">0</div>
+        <div class="stat-unit">Technique<br>vs 30% Physique</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 8. PYRAMIDE PRIORITÉS ─────────────────────────────────────────────── -->
+  <section class="s-pyramid reveal" id="s-pyramid">
+    <div class="section-title"><span class="num">8</span> Pyramide des priorités de l'entraîneur</div>
+    <div class="priority-pyramid" id="priorityPyramid">
+      <div class="pp-level" style="background:linear-gradient(90deg,#3a0a0a,#7a1010);border-left-color:#e74c3c;">
+        <div class="pp-num">1</div>
+        <div class="pp-text">
+          <div class="pp-name" style="color:#e74c3c;">Sécurité avant tout</div>
+          <div class="pp-desc">Règles claires, matériel vérifié, environnement sécurisé.</div>
+          <div class="pp-progress"><div class="pp-progress-fill" style="background:#e74c3c;" data-width="100"></div></div>
+        </div>
+      </div>
+      <div class="pp-level" style="background:linear-gradient(90deg,#3a2a0a,#7d5a0a);border-left-color:var(--gold2);">
+        <div class="pp-num">2</div>
+        <div class="pp-text">
+          <div class="pp-name" style="color:var(--gold2);">Qualité du geste</div>
+          <div class="pp-desc">Mieux vaut bien faire que faire beaucoup.</div>
+          <div class="pp-progress"><div class="pp-progress-fill" style="background:var(--gold2);" data-width="82"></div></div>
+        </div>
+      </div>
+      <div class="pp-level" style="background:linear-gradient(90deg,#1a3a1a,#2a5a2a);border-left-color:#4caf78;">
+        <div class="pp-num">3</div>
+        <div class="pp-text">
+          <div class="pp-name" style="color:#4caf78;">Progressivité</div>
+          <div class="pp-desc">Augmenter par petites marches, pas à pas.</div>
+          <div class="pp-progress"><div class="pp-progress-fill" style="background:#4caf78;" data-width="65"></div></div>
+        </div>
+      </div>
+      <div class="pp-level" style="background:linear-gradient(90deg,#1a2a3a,#1e4a6a);border-left-color:#4a9eda;">
+        <div class="pp-num">4</div>
+        <div class="pp-text">
+          <div class="pp-name" style="color:#4a9eda;">Individualisation</div>
+          <div class="pp-desc">Connaître l'archer, s'adapter à son profil.</div>
+          <div class="pp-progress"><div class="pp-progress-fill" style="background:#4a9eda;" data-width="48"></div></div>
+        </div>
+      </div>
+      <div class="pp-level" style="background:linear-gradient(90deg,#1a1a3a,#2a2a5a);border-left-color:#9b59b6;">
+        <div class="pp-num">5</div>
+        <div class="pp-text">
+          <div class="pp-name" style="color:#9b59b6;">Plaisir & Autonomie</div>
+          <div class="pp-desc">Créer l'envie d'apprendre et de s'entraîner.</div>
+          <div class="pp-progress"><div class="pp-progress-fill" style="background:#9b59b6;" data-width="32"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 9. RÉFÉRENCES ─────────────────────────────────────────────────────── -->
+  <section class="s-ref reveal">
+    <div class="section-title"><span class="num">9</span> Références clés</div>
+    <ul class="ref-list">
+ 
+    </ul>
+    <div class="retenir">
+      <div class="retenir-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        À retenir
+      </div>
+      <div class="retenir-text">Une saison réussie, c'est un plan simple, bien suivi, qui place l'archer au centre de sa progression.</div>
+      <div class="retenir-motto">Enseigner. Structurer. Observer. Ajuster. Inspirer.</div>
+      <div style="margin-top:6px;font-size:10px;color:var(--gray);font-style:italic;">Vous êtes le guide de leur progression.</div>
+    </div>
+  </section>
+</div>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="footer-values">
+    <span>Bienveillance</span> &nbsp;|&nbsp;
+    <span>Exigence</span> &nbsp;|&nbsp;
+    <span>Cohérence</span> &nbsp;|&nbsp;
+    <span>Passion</span>
+  </div>
+  <div class="footer-motto">
+    Aujourd'hui, vous formez les archers de demain.
+    <svg viewBox="0 0 40 12" width="40" height="12" fill="none">
+      <line x1="0" y1="6" x2="32" y2="6" stroke="#c9a227" stroke-width="2"/>
+      <polygon points="32,2 40,6 32,10" fill="#c9a227"/>
+    </svg>
+  </div>
+</footer>
+
+<!-- ══ JAVASCRIPT ═════════════════════════════════════════════════════════════ -->
+<script>
+/* ── Reading progress bar ── */
+window.addEventListener('scroll', () => {
+  const bar = document.getElementById('readingBar');
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  bar.style.width = Math.min(pct, 100) + '%';
+});
+
+/* ── Intersection Observer for reveal animations ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Trigger chart animation when logic section visible
+      if (e.target.id === 's-logic') animateChart();
+      // Trigger stat counters when bottom visible
+      if (e.target.classList.contains('s-reperes')) animateCounters();
+      // Trigger progress bars
+      if (e.target.id === 's-pyramid') animateProgressBars();
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+/* ── Chart SVG draw animation ── */
+function animateChart() {
+  const chart = document.getElementById('seasonChart');
+  if (chart.classList.contains('chart-animated')) return;
+  chart.classList.add('chart-animated');
+  const fill = document.getElementById('chartFill');
+  fill.style.opacity = '1';
+}
+
+/* ── Animated stat counters ── */
+let countersAnimated = false;
+function animateCounters() {
+  if (countersAnimated) return;
+  countersAnimated = true;
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    let current = 0;
+    const duration = 1200;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.round(current) + suffix;
+      if (current >= target) clearInterval(timer);
+    }, 16);
+  });
+}
+
+/* ── Progress bars in pyramid ── */
+let progressAnimated = false;
+function animateProgressBars() {
+  if (progressAnimated) return;
+  progressAnimated = true;
+  document.querySelectorAll('.pp-progress-fill').forEach((fill, i) => {
+    const w = fill.dataset.width;
+    setTimeout(() => {
+      fill.style.transition = 'width 1s ease';
+      fill.style.width = w + '%';
+    }, i * 120);
+  });
+}
+
+/* ── Nav dots: active state on scroll ── */
+const sections = [
+  { id:'header', el:document.getElementById('header') },
+  { id:'s-role', el:document.querySelector('.s-role') },
+  { id:'s-logic', el:document.querySelector('.s-logic') },
+  { id:'s-cal', el:document.querySelector('.s-cal') },
+  { id:'s-prio', el:document.querySelector('.s-prio') },
+  { id:'s-check', el:document.querySelector('.s-check') },
+  { id:'s-obj', el:document.querySelector('.s-obj') },
+  { id:'bottom-row', el:document.getElementById('bottom-row') },
+];
+const dots = document.querySelectorAll('.nav-dot');
+function updateDots() {
+  const scrollY = window.scrollY + window.innerHeight / 2;
+  let active = 0;
+  sections.forEach((s, i) => {
+    if (s.el && s.el.getBoundingClientRect().top + window.scrollY <= scrollY) active = i;
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === active));
+}
+window.addEventListener('scroll', updateDots, { passive: true });
+dots.forEach((d, i) => {
+  d.addEventListener('click', () => {
+    const el = sections[i].el;
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+});
+
+/* ── Phase boxes tooltip ── */
+const tooltip = document.getElementById('phaseTooltip');
+const tTitle  = document.getElementById('tooltipTitle');
+const tBody   = document.getElementById('tooltipBody');
+document.querySelectorAll('[data-title][data-body]').forEach(el => {
+  el.addEventListener('mouseenter', (e) => {
+    tTitle.textContent = el.dataset.title;
+    tBody.textContent  = el.dataset.body;
+    tooltip.classList.add('show');
+  });
+  el.addEventListener('mousemove', (e) => {
+    tooltip.style.left = (e.clientX + 12) + 'px';
+    tooltip.style.top  = (e.clientY - 40) + 'px';
+  });
+  el.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+});
+
+/* ── Principles tooltip ── */
+document.querySelectorAll('.principle[data-tip]').forEach(el => {
+  el.addEventListener('mouseenter', (e) => {
+    tTitle.textContent = el.querySelector('.principle-name').textContent;
+    tBody.textContent  = el.dataset.tip;
+    tooltip.classList.add('show');
+  });
+  el.addEventListener('mousemove', (e) => {
+    tooltip.style.left = (e.clientX + 12) + 'px';
+    tooltip.style.top  = (e.clientY - 40) + 'px';
+  });
+  el.addEventListener('mouseleave', () => tooltip.classList.remove('show'));
+});
+
+/* ── Phase filter table ── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.prio-table tbody tr').forEach(row => {
+      const phase = row.dataset.rowPhase;
+      if (f === 'all') {
+        row.classList.remove('dimmed', 'highlighted');
+      } else if (phase === f) {
+        row.classList.remove('dimmed');
+        row.classList.add('highlighted');
+      } else {
+        row.classList.remove('highlighted');
+        row.classList.add('dimmed');
+      }
+    });
+  });
+});
+
+/* ── Table row click ── */
+document.querySelectorAll('.prio-table tbody tr').forEach(row => {
+  row.addEventListener('click', () => {
+    const wasHighlighted = row.classList.contains('highlighted');
+    document.querySelectorAll('.prio-table tbody tr').forEach(r => r.classList.remove('highlighted', 'dimmed'));
+    if (!wasHighlighted) {
+      row.classList.add('highlighted');
+      document.querySelectorAll('.prio-table tbody tr').forEach(r => {
+        if (r !== row) r.classList.add('dimmed');
+      });
+      // Sync filter btn
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      const phase = row.dataset.rowPhase;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        if (b.dataset.filter === phase) b.classList.add('active');
+      });
+    } else {
+      // Reset
+      document.querySelector('[data-filter="all"]').classList.add('active');
+    }
+  });
+});
+
+/* ── Checkpoint accordion ── */
+document.querySelectorAll('.checkpoint').forEach(cp => {
+  cp.addEventListener('click', () => {
+    const isOpen = cp.classList.contains('open');
+    document.querySelectorAll('.checkpoint').forEach(c => c.classList.remove('open'));
+    if (!isOpen) cp.classList.add('open');
+  });
+});
+
+/* ── Pyramid objective toggle ── */
+document.querySelectorAll('[data-pyr]').forEach(bar => {
+  bar.addEventListener('click', () => {
+    const isOpen = bar.classList.contains('open');
+    document.querySelectorAll('[data-pyr]').forEach(b => b.classList.remove('open'));
+    if (!isOpen) bar.classList.add('open');
+  });
+});
+
+/* ── Priority pyramid row hover highlight ── */
+document.querySelectorAll('.pp-level').forEach(lvl => {
+  lvl.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.pp-level').forEach(l => {
+      l.style.filter = l === lvl ? 'brightness(1.15)' : 'brightness(0.75)';
+    });
+  });
+  lvl.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.pp-level').forEach(l => l.style.filter = '');
+  });
+});
+
+/* ── Phase calendar block hover ── */
+document.querySelectorAll('.ph-block[data-phase]').forEach(block => {
+  block.addEventListener('mouseenter', () => {
+    const phase = block.dataset.phase;
+    // highlight same phase in timeline
+    document.querySelectorAll('.ph-block').forEach(b => {
+      b.style.filter = b.dataset.phase === phase ? 'brightness(1.4)' : 'brightness(0.6)';
+    });
+    // highlight matching phase box
+    document.querySelectorAll('.phase-box').forEach(pb => {
+      pb.style.filter = pb.dataset.phase === phase ? 'brightness(1.2)' : 'brightness(0.6)';
+    });
+  });
+  block.addEventListener('mouseleave', () => {
+    document.querySelectorAll('.ph-block, .phase-box').forEach(el => el.style.filter = '');
+  });
+});
+
+/* ── Staggered entry for stat cards ── */
+document.querySelectorAll('.stat-card').forEach((card, i) => {
+  card.style.transitionDelay = `${i * 0.08}s`;
+});
+
+/* ── Initial open first checkpoint ── */
+document.querySelector('.checkpoint').classList.add('open');
+
+/* ── Initial open first pyramid bar ── */
+document.querySelector('[data-pyr]').classList.add('open');
+
+console.log('🏹 Archery Season Planner - Interactive Mode Active');
+</script>
+</body>
+</html>
